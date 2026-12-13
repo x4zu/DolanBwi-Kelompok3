@@ -1,5 +1,19 @@
 # CHANGELOG_FIXES
 
+### Fix #3 — Foto PNG tidak muncul di Vercel: PNG disimpan via Git LFS, Vercel serve file pointer
+
+| | |
+|---|---|
+| Tanggal | 2026-12-13 |
+| File | `.gitattributes` (dihapus), 36 file `public/assets/*.png` |
+| Masalah | Di https://dolanbwikel03.vercel.app foto PNG (mis. splash `24487e2751dd6f60.png`) tidak tampil; SVG tampil normal. |
+| Akar | `.gitattributes` bawaan Figma Make men-track `*.png` (dan biner lain) lewat Git LFS. Vercel tidak menarik objek LFS (default off), jadi `/assets/*.png` berisi teks pointer `version https://git-lfs.github.com/spec/v1 ...`, bukan gambar. Kemungkinan juga penyebab gejala splash kosong di Fix #2 saat dibuka dari Vercel. |
+| Fix | Hapus `.gitattributes` root, `git rm --cached` 36 PNG LFS lalu `git add` ulang sebagai blob git biasa. Commit `e91f1b1`. |
+| Verifikasi | Sebelum: `curl .../assets/24487e2751dd6f60.png` → teks pointer LFS. Sesudah deploy: `Content-Type: image/png`, `Content-Length: 440761`, header byte `\x89PNG`. |
+| Pelajaran | Project hasil export Figma Make yang di-deploy ke Vercel: jangan pakai LFS untuk asset web. Alternatif: aktifkan "Git LFS" di Vercel Project Settings > Git. |
+| Log Keyword | lfs, git-lfs, png, gambar, foto, vercel, pointer, assets, gitattributes |
+| Deploy | ✅ LIVE 2026-12-13 (Vercel, auto-deploy dari `main`) |
+
 ### Fix #2 — Splash kosong hijau tanpa foto: keyframe `splash` berakhir di opacity 0 (PENDING verifikasi)
 
 | | |
