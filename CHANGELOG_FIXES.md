@@ -1,5 +1,19 @@
 # CHANGELOG_FIXES
 
+### Fix #2 — Splash kosong hijau tanpa foto: keyframe `splash` berakhir di opacity 0 (PENDING verifikasi)
+
+| | |
+|---|---|
+| Tanggal | 2026-12-13 |
+| File | `src/index.css` (`@keyframes splash`) |
+| Masalah | Splash screen hanya menampilkan latar `#e6faf4` hijau muda, foto `24487e2751dd6f60.png` tidak terlihat. |
+| Akar | Animasi baru `animate-splash` (fill `both`) punya frame 100% `opacity: 0`. Rule `prefers-reduced-motion` di `index.css` memaksa `animation-duration: 0.01ms`, jadi animasi langsung selesai dan frame terakhir (transparan) ditahan. Windows dengan "Animation effects" mati memicu ini. Asset ada di `public/assets`. |
+| Fix | Hapus fade-out di akhir keyframe; frame 100% sekarang `opacity: 1`. Pergantian ke intro tetap via `setTimeout` 1900ms. |
+| Verifikasi | PENDING — belum dicek di browser user. |
+| Pelajaran | Keyframe dengan fill `both`/`forwards` jangan berakhir tak terlihat; reduced-motion melompat langsung ke frame akhir. |
+| Log Keyword | splash, hijau, kosong, opacity, animate-splash, prefers-reduced-motion |
+| Deploy | Lokal (dev server Vite) |
+
 ### Fix #1 — Tombol back loop (Pilih Tiket ⇄ Pilih Jadwal), tak bisa kembali ke Home: back header mem-push halaman
 
 | | |
